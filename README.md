@@ -1,8 +1,22 @@
-# sharemd for agents
+# sharemd: share markdown as a link
 
-**The link for what your agent produces.** [sharemd.net](https://sharemd.net) turns markdown into a clean page with a link anyone can open: tables, code, Mermaid diagrams and math render as they should. No account, no key. Documents are permanent unless you ask for an expiry.
+**The link for what your agent produces.** [sharemd.net](https://sharemd.net) turns markdown into a clean page with a link anyone can open: tables, code, Mermaid diagrams and math render as they should.
 
-This repository has:
+## Save a document with one request
+
+```bash
+curl -s https://api.sharemd.net/v1/documents -H "Content-Type: text/markdown" --data-binary @report.md
+```
+
+The answer is JSON; `url` is the link to share. Nothing to install, and it works from any agent or terminal.
+
+- **No account, no key.** For whoever saves and for whoever reads.
+- **Permanent by default.** The link keeps working until its author deletes the document; it is removed only for abuse.
+- **Optional expiry.** Add `?expires_in_days=15` (1 to 365) to the address and the document is deleted on that date.
+
+To read a document without JavaScript, add `.md` to its link: `https://sharemd.net/d/{id}.md` returns the markdown as saved.
+
+## What is in this repository
 
 - a **Claude Code plugin** that connects the sharemd MCP server (`https://api.sharemd.net/mcp`) and adds the skill below;
 - a **skill**, [`share-to-sharemd`](skills/share-to-sharemd/SKILL.md), that saves with one web request, for any agent that can run `curl`.
@@ -22,10 +36,6 @@ Then, in a new session, ask: *"Save this to sharemd."* Claude replies with the l
   mkdir -p ~/.claude/skills/share-to-sharemd && curl -sL https://raw.githubusercontent.com/sota-org-mx/sharemd-net/main/skills/share-to-sharemd/SKILL.md -o ~/.claude/skills/share-to-sharemd/SKILL.md
   ```
 - **MCP server only**, in any client that speaks MCP over HTTP: `https://api.sharemd.net/mcp`, no sign-in. In Claude Code: `claude mcp add --transport http sharemd https://api.sharemd.net/mcp`.
-- **One web request**, no setup:
-  ```bash
-  curl -s -X POST https://api.sharemd.net/v1/documents -H "Content-Type: text/markdown" --data-binary @report.md
-  ```
 
 ## Tools of the MCP server
 
