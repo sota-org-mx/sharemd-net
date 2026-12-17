@@ -2,9 +2,21 @@
   "name": "sharemd",
   "version": "1.0.0",
   "description": "The link for what your agent produces: save markdown to sharemd.net and get a clean page anyone can open. No account, no key.",
-  "author": { "name": "sharemd.net", "email": "support@sharemd.net", "url": "https://sharemd.net" },
+  "author": {
+    "name": "sharemd.net",
+    "email": "support@sharemd.net",
+    "url": "https://sharemd.net"
+  },
   "homepage": "https://sharemd.net/connect",
   "repository": "https://github.com/sota-org-mx/sharemd-net",
   "license": "MIT",
-  "keywords": ["markdown", "share", "link", "mcp", "publish"]
+  "keywords": [
+    "markdown",
+    "share",
+    "link",
+    "mcp",
+    "publish"
+  ],
+  "privacyPolicyUrl": "https://sharemd.net/privacy",
+  "icon": ".claude-plugin/icon.png"
 }
