@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sharemd": {
+      "type": "http",
+      "url": "https://api.sharemd.net/mcp"
+    }
+  }
+}

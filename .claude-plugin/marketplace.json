@@ -1,0 +1,15 @@
+{
+  "name": "sharemd",
+  "owner": { "name": "sharemd.net", "email": "support@sharemd.net" },
+  "metadata": { "description": "sharemd.net for Claude Code: the link for what your agent produces." },
+  "plugins": [
+    {
+      "name": "sharemd",
+      "source": "./",
+      "description": "Save markdown to sharemd.net and get a shareable link, through the sharemd MCP server or one web request.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://sharemd.net/connect"
+    }
+  ]
+}
